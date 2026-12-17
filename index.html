@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>居家旅行舒眠好禮｜逐獎開獎舞台</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFDF9;
+      --surface-alt: #F4ECE1;
+      --ink: #2C221E;
+      --ink-muted: #6E5D54;
+      --gold: #C69C53;
+      --gold-soft: #E9D5AE;
+      --caramel: #B5653A;
+      --caramel-dark: #8E4A25;
+      --border: #E6DAC8;
+      --success: #2E7D5B;
+      --success-bg: #EAF6F0;
+      --shadow: 0 12px 32px rgba(44, 34, 30, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top right, #FFFDF9 0%, var(--bg) 55%, #F2E8DA 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--caramel-dark);
+      background: #FBECE3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #ECE0CE;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .participants-bar {
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .name-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .name-chip.active-slot {
+      background: var(--caramel);
+      color: #FFFDF9;
+      border-color: var(--caramel-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(181, 101, 58, 0.28);
+    }
+
+    .name-chip.won {
+      background: #EFECE6;
+      color: #9A8D82;
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .stage-box {
+      background: linear-gradient(160deg, #FFFDF9 0%, #F8EFE2 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .current-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--gold), #B6883E);
+      color: #FFFDF9;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(198, 156, 83, 0.35);
+    }
+
+    .current-tier-badge.grand {
+      background: linear-gradient(135deg, var(--caramel), var(--caramel-dark));
+      box-shadow: 0 6px 16px rgba(142, 74, 37, 0.35);
+    }
+
+    .prize-title-big {
+      margin: 14px 0 6px;
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .prize-desc {
+      margin: 0 auto 18px;
+      max-width: 460px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .reel-window {
+      position: relative;
+      height: 112px;
+      max-width: 420px;
+      margin: 0 auto 20px;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(44, 34, 30, 0.06);
+    }
+
+    .reel-window::before,
+    .reel-window::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 22px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .reel-window::before {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(255, 253, 249, 0.92), rgba(255, 253, 249, 0));
+    }
+
+    .reel-window::after {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(255, 253, 249, 0.92), rgba(255, 253, 249, 0));
+    }
+
+    .reel-name {
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--caramel-dark);
+      transition: transform 0.08s ease;
+    }
+
+    .reel-name.winner-pop {
+      color: var(--success);
+      animation: popScale 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.75); }
+      65% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .winner-banner {
+      min-height: 44px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .winner-pill {
+      background: var(--success-bg);
+      border: 1px solid #B7DEC9;
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      max-width: 420px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFDF9;
+      background: linear-gradient(135deg, var(--caramel) 0%, var(--caramel-dark) 100%);
+      box-shadow: 0 8px 20px rgba(142, 74, 37, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .board-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--caramel-dark);
+      background: #FBECE3;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .prize-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .prize-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--surface-alt);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .prize-item.current {
+      background: #FFF8EC;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(198, 156, 83, 0.16);
+    }
+
+    .prize-item.done {
+      background: var(--success-bg);
+      border-color: #C7E5D5;
+    }
+
+    .prize-left {
+      min-width: 0;
+    }
+
+    .prize-tier-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--caramel-dark);
+      text-transform: uppercase;
+    }
+
+    .prize-name-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .winner-tag {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #E8DFD1;
+      color: var(--ink-muted);
+    }
+
+    .prize-item.done .winner-tag {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .copy-area {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #FFFDF9;
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background: #42342E;
+    }
+
+    .copy-feedback {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 700;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-16px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="container">
+    <header>
+      <div>
+        <span class="brand-tag">小獎 → 大獎 · 逐層開獎</span>
+        <h1>居家旅行舒眠好禮｜抽獎舞台</h1>
+        <p class="subtitle">固定 8 位名單（Nicholas、Jeff、Harold、Jimmy、Steven、Jerry、Chun、Brian），從七獎一路抽到頭獎</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="soundToggleBtn" type="button" aria-pressed="false">🔊 音效：開</button>
+        <button class="btn-ghost" id="resetBtn" type="button">↺ 重新抽獎</button>
+      </div>
+    </header>
+
+    <main class="grid-main">
+      <section class="card">
+        <div class="participants-bar">
+          <div class="section-label">
+            <span>參與名單（8 位）</span>
+            <span id="remainingCountLabel">剩餘 8 位待抽</span>
+          </div>
+          <div class="chips-wrap" id="participantsChips"></div>
+        </div>
+
+        <div class="stage-box">
+          <div class="current-tier-badge" id="currentTierBadge">第 1 / 8 抽 · 七獎</div>
+          <h2 class="prize-title-big" id="currentPrizeTitle">Everythink 好眠眼罩</h2>
+          <p class="prize-desc" id="currentPrizeDesc">輕柔遮光舒眠配件，出差搭機或午休補眠都好用</p>
+
+          <div class="reel-window" aria-live="polite">
+            <div class="reel-name" id="reelName">準備開獎</div>
+          </div>
+
+          <div class="winner-banner" id="winnerBanner">按下下方按鈕開始抽出本獎項得主</div>
+
+          <button class="btn-primary" id="drawBtn" type="button">🎲 開始抽出「七獎」得主</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="board-header">
+          <h2>開獎進度與結果</h2>
+          <span class="progress-text" id="progressText">0 / 8 已抽出</span>
+        </div>
+
+        <div class="prize-list" id="prizeList"></div>
+
+        <div class="copy-area">
+          <button class="btn-copy" id="copyBtn" type="button">📋 一鍵複製 LINE 群組公告（頭獎→七獎）</button>
+          <div class="copy-feedback" id="copyFeedback"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const PARTICIPANTS = [
+      "Nicholas",
+      "Jeff",
+      "Harold",
+      "Jimmy",
+      "Steven",
+      "Jerry",
+      "Chun",
+      "Brian"
+    ];
+
+    const PRIZES_SMALL_TO_BIG = [
+      {
+        id: "p7",
+        tier: "七獎",
+        name: "Everythink 好眠眼罩",
+        desc: "舒眠遮光眼罩單品，旅途與午休隨身必備",
+        isGrand: false
+      },
+      {
+        id: "p6",
+        tier: "六獎",
+        name: "Everythink 捲捲護頸枕（雅紫）",
+        desc: "雅紫捲捲護頸枕款，輕巧好收納、貼合頸部支撐",
+        isGrand: false
+      },
+      {
+        id: "p5-b",
+        tier: "五獎（2/2）",
+        name: "Travel Blue 涼感頸枕收納盒組",
+        desc: "附專屬收納盒的涼感頸枕組合，外出攜帶更整齊",
+        isGrand: false
+      },
+      {
+        id: "p5-a",
+        tier: "五獎（1/2）",
+        name: "Travel Blue 涼感頸枕收納盒組",
+        desc: "附專屬收納盒的涼感頸枕組合，外出攜帶更整齊",
+        isGrand: false
+      },
+      {
+        id: "p4",
+        tier: "四獎",
+        name: "Everythink 捲捲U型頸枕",
+        desc: "捲捲U型頸枕單品，長途搭乘與久坐休息皆合適",
+        isGrand: false
+      },
+      {
+        id: "p3",
+        tier: "三獎",
+        name: "Travel Blue 涼感頸枕收納盒組 ＋ 好眠眼罩組",
+        desc: "涼感頸枕收納盒組搭配 Everythink 好眠眼罩成套組合",
+        isGrand: false
+      },
+      {
+        id: "p2",
+        tier: "二獎",
+        name: "Everythink 捲捲U型頸枕 ＋ 好眠眼罩組",
+        desc: "捲捲U型頸枕搭配 Everythink 好眠眼罩雙重舒眠組合",
+        isGrand: false
+      },
+      {
+        id: "p1",
+        tier: "頭獎",
+        name: "MUJI 無水香氛機",
+        desc: "無印良品無水香氛機主獎，免加水直接擴香營造放鬆氛圍",
+        isGrand: true
+      }
+    ];
+
+    let remainingPool = [...PARTICIPANTS];
+    let currentStep = 0;
+    let isSpinning = false;
+    let soundEnabled = true;
+    let results = Array(PRIZES_SMALL_TO_BIG.length).fill(null);
+
+    const participantsChipsEl = document.getElementById("participantsChips");
+    const remainingCountLabelEl = document.getElementById("remainingCountLabel");
+    const currentTierBadgeEl = document.getElementById("currentTierBadge");
+    const currentPrizeTitleEl = document.getElementById("currentPrizeTitle");
+    const currentPrizeDescEl = document.getElementById("currentPrizeDesc");
+    const reelNameEl = document.getElementById("reelName");
+    const winnerBannerEl = document.getElementById("winnerBanner");
+    const drawBtnEl = document.getElementById("drawBtn");
+    const prizeListEl = document.getElementById("prizeList");
+    const progressTextEl = document.getElementById("progressText");
+    const copyBtnEl = document.getElementById("copyBtn");
+    const copyFeedbackEl = document.getElementById("copyFeedback");
+    const soundToggleBtnEl = document.getElementById("soundToggleBtn");
+    const resetBtnEl = document.getElementById("resetBtn");
+    const confettiLayerEl = document.getElementById("confettiLayer");
+
+    let audioCtx = null;
+    function playTick(isWinner = false) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (isWinner) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(640, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        }
+      } catch (_) {}
+    }
+
+    function launchConfetti(count = 48) {
+      const colors = ["#C69C53", "#B5653A", "#2E7D5B", "#E3A857", "#8E4A25"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+        piece.style.width = (7 + Math.random() * 7) + "px";
+        piece.style.height = (10 + Math.random() * 10) + "px";
+        confettiLayerEl.appendChild(piece);
+        setTimeout(() => piece.remove(), 3300);
+      }
+    }
+
+    function renderParticipants(highlightedName = "") {
+      participantsChipsEl.innerHTML = "";
+      PARTICIPANTS.forEach((name) => {
+        const chip = document.createElement("span");
+        chip.className = "name-chip";
+        const isWon = !remainingPool.includes(name);
+        if (isWon) chip.classList.add("won");
+        if (highlightedName && name === highlightedName) chip.classList.add("active-slot");
+        chip.textContent = name;
+        participantsChipsEl.appendChild(chip);
+      });
+      remainingCountLabelEl.textContent = `剩餘 ${remainingPool.length} 位待抽`;
+    }
+
+    function renderStage() {
+      const doneCount = results.filter(Boolean).length;
+      progressTextEl.textContent = `${doneCount} / ${PRIZES_SMALL_TO_BIG.length} 已抽出`;
+
+      if (currentStep >= PRIZES_SMALL_TO_BIG.length) {
+        currentTierBadgeEl.textContent = "全部開獎完成";
+        currentTierBadgeEl.classList.add("grand");
+        currentPrizeTitleEl.textContent = "8 份好禮皆已抽出！";
+        currentPrizeDescEl.textContent = "可點擊下方按鈕一鍵複製 LINE 群組公告，或按右上角重新抽獎。";
+        drawBtnEl.disabled = true;
+        drawBtnEl.textContent = "🎉 本輪 8 個獎項已全數抽出";
+        return;
+      }
+
+      const prize = PRIZES_SMALL_TO_BIG[currentStep];
+      currentTierBadgeEl.textContent = `第 ${currentStep + 1} / ${PRIZES_SMALL_TO_BIG.length} 抽 · ${prize.tier}`;
+      currentTierBadgeEl.classList.toggle("grand", Boolean(prize.isGrand));
+      currentPrizeTitleEl.textContent = prize.name;
+      currentPrizeDescEl.textContent = prize.desc;
+
+      if (!isSpinning) {
+        drawBtnEl.disabled = false;
+        drawBtnEl.textContent = prize.isGrand
+          ? "👑 開始抽出「頭獎」壓軸得主！"
+          : `🎲 開始抽出「${prize.tier}」得主`;
+      }
+    }
+
+    function renderPrizeBoard() {
+      prizeListEl.innerHTML = "";
+      const displayOrder = [...PRIZES_SMALL_TO_BIG].map((p, idx) => ({ prize: p, stepIndex: idx })).reverse();
+
+      displayOrder.forEach(({ prize, stepIndex }) => {
+        const row = document.createElement("div");
+        row.className = "prize-item";
+        if (stepIndex === currentStep && currentStep < PRIZES_SMALL_TO_BIG.length) {
+          row.classList.add("current");
+        }
+        if (results[stepIndex]) {
+          row.classList.add("done");
+        }
+
+        const left = document.createElement("div");
+        left.className = "prize-left";
+
+        const tierEl = document.createElement("div");
+        tierEl.className = "prize-tier-label";
+        tierEl.textContent = prize.tier;
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "prize-name-label";
+        nameEl.textContent = prize.name;
+
+        left.appendChild(tierEl);
+        left.appendChild(nameEl);
+
+        const tag = document.createElement("span");
+        tag.className = "winner-tag";
+        tag.textContent = results[stepIndex] ? `🏆 ${results[stepIndex]}` : "待抽出";
+
+        row.appendChild(left);
+        row.appendChild(tag);
+        prizeListEl.appendChild(row);
+      });
+    }
+
+    function drawCurrentPrize() {
+      if (isSpinning || currentStep >= PRIZES_SMALL_TO_BIG.length || remainingPool.length === 0) return;
+
+      isSpinning = true;
+      drawBtnEl.disabled = true;
+      reelNameEl.classList.remove("winner-pop");
+      winnerBannerEl.innerHTML = `<span style="color: var(--ink-muted);">名單滾動中，請稍候…</span>`;
+
+      const prize = PRIZES_SMALL_TO_BIG[currentStep];
+      const chosenIndex = Math.floor(Math.random() * remainingPool.length);
+      const winner = remainingPool[chosenIndex];
+
+      let ticks = 0;
+      const totalTicks = prize.isGrand ? 34 : 24;
+
+      function stepReel() {
+        ticks++;
+        const previewName = ticks === totalTicks
+          ? winner
+          : remainingPool[ticks % remainingPool.length];
+
+        reelNameEl.textContent = previewName;
+        renderParticipants(previewName);
+        playTick(false);
+
+        if (ticks < totalTicks) {
+          const progress = ticks / totalTicks;
+          const nextDelay = Math.round(55 + Math.pow(progress, 2.4) * 260);
+          setTimeout(stepReel, nextDelay);
+        } else {
+          remainingPool.splice(chosenIndex, 1);
+          results[currentStep] = winner;
+          isSpinning = false;
+
+          reelNameEl.textContent = winner;
+          reelNameEl.classList.add("winner-pop");
+          winnerBannerEl.innerHTML = `<span class="winner-pill">🎉 恭喜 ${winner} 獲得【${prize.tier}】${prize.name}！</span>`;
+          playTick(true);
+          launchConfetti(prize.isGrand ? 85 : 42);
+
+          currentStep++;
+          renderParticipants("");
+          renderStage();
+          renderPrizeBoard();
+        }
+      }
+
+      stepReel();
+    }
+
+    function buildAnnouncementText() {
+      const lines = ["🎁【居家旅行舒眠好禮｜抽獎結果】", ""];
+      const reversed = [...PRIZES_SMALL_TO_BIG]
+        .map((p, idx) => ({ prize: p, winner: results[idx] || "尚未抽出" }))
+        .reverse();
+
+      reversed.forEach(({ prize, winner }) => {
+        lines.push(`▪️ ${prize.tier}｜${prize.name} → ${winner}`);
+      });
+
+      lines.push("", "恭喜以上得獎者！");
+      return lines.join("\n");
+    }
+
+    async function copyAnnouncement() {
+      const text = buildAnnouncementText();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedbackEl.textContent = "已複製公告文字，可直接貼到 LINE 群組！";
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyFeedbackEl.textContent = "已複製公告文字，可直接貼到 LINE 群組！";
+      }
+      setTimeout(() => {
+        copyFeedbackEl.textContent = "";
+      }, 3000);
+    }
+
+    function resetDraw() {
+      if (isSpinning) return;
+      remainingPool = [...PARTICIPANTS];
+      currentStep = 0;
+      results = Array(PRIZES_SMALL_TO_BIG.length).fill(null);
+      reelNameEl.classList.remove("winner-pop");
+      reelNameEl.textContent = "準備開獎";
+      winnerBannerEl.textContent = "按下下方按鈕開始抽出本獎項得主";
+      copyFeedbackEl.textContent = "";
+      renderParticipants("");
+      renderStage();
+      renderPrizeBoard();
+    }
+
+    drawBtnEl.addEventListener("click", drawCurrentPrize);
+    copyBtnEl.addEventListener("click", copyAnnouncement);
+    resetBtnEl.addEventListener("click", resetDraw);
+    soundToggleBtnEl.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtnEl.setAttribute("aria-pressed", String(!soundEnabled));
+      soundToggleBtnEl.textContent = soundEnabled ? "🔊 音效：開" : "🔇 音效：關";
+    });
+
+    renderParticipants("");
+    renderStage();
+    renderPrizeBoard();
+  </script>
+</body>
+</html>
